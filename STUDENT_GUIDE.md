@@ -58,4 +58,4 @@ Complete modules **in order**.
 - [ ] For Tier-1 supported loci: locus panel + enrichment summary
 - [ ] Label primary vs exploratory in figure legends
 - [ ] Show PP.H0-H4 supported loci and top shared GTEx PIP variants with credible-set coverage and shared variants
-- [ ] 
+
