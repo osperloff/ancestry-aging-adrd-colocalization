@@ -37,6 +37,7 @@ Gene-colucs-tissue-trait (one coloc test per prioritized gene in its cis window,
 | ID | Module | Question |
 |---|---|---|
 | **A** | `02_eqtl_gwas_coloc/` | GTEx cis-eQTL fine-mapping support x AD GWAS for priority set and background genes |
+| **B** | `03_sqtl_gwas_coloc/` | GTEx cis-sQTL fine-mapping support x AD GWAS for PSI/usage-host genes |
 
 ### 5. Priority set
 
@@ -78,4 +79,13 @@ common/          Shared config, paths, reference snippets
 
 **Paths included in directory are only those completed at this stage or directly in the workflow. The directory `common` belongs to HEART-GeN workflow and is in a separate directory. Modules 04 through 05 are in draft mode and not published here. Module 03 is in progress.** 
 
+--- 
 
+## Repo conventions
+**(scaffolds provided by mentor via `# TODO` blocks, supporting uniform structure for all lab code)**
+- `_h/` - scripts written 
+- `_m/` - outputs generated (schemas provided by mentor in template directory)
+- SLURM jobs submitted from `_m/` so logs land in `_m/logs/` (not git logged)
+- Conda env included in README.md module specific reports
+
+--- 
