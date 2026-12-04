@@ -10,6 +10,13 @@
 .ipynb_checkpoints/
 __pycache__/
 
+# --- Analysis folders kept off GitHub --- 
+/03_sqtl_gwas_coloc/
+/04_ase_gtex_variant_coloc/
+/05_cross_omic_integration/
+/common/
+/templates/
+
 # Intermediate / regenerable analysis outputs (do not track)
 *.log
 *.out
