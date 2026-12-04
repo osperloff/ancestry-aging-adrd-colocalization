@@ -196,33 +196,36 @@ Background Matching:
 - Matches per Tier-1 target (k): 7
 - Length windows tried in order: ±20%, ±30%, ±50%
 - Random seed: 123
-Reference-bias-flagged genes: 8220 (should match the count in 01.build_gene_tiers.R log).
-Pool after excluding tiered genes (tier1_only): 40142 genes (484 excluded).
-Pool genes with usable annotation: 40142 (0 dropped).
-GTEx Brain_Caudate_basal_ganglia: 27741 genes, 13190 eGenes (qval < 0.05)
-GTEx Brain_Frontal_Cortex_BA9: 27892 genes, 12989 eGenes (qval < 0.05)
-GTEx Brain_Hippocampus: 27218 genes, 9369 eGenes (qval < 0.05)
+- Reference-bias-flagged genes: 8220 (should match the count in 01.build_gene_tiers.R log).
+- Pool after excluding tiered genes (tier1_only): 40142 genes (484 excluded).
+- Pool genes with usable annotation: 40142 (0 dropped).
+- GTEx Brain_Caudate_basal_ganglia: 27741 genes, 13190 eGenes (qval < 0.05)
+- GTEx Brain_Frontal_Cortex_BA9: 27892 genes, 12989 eGenes (qval < 0.05)
+- GTEx Brain_Hippocampus: 27218 genes, 9369 eGenes (qval < 0.05)
 
 ### Preprocessing
 ASE-DE shared source contains 753 unique genes and 835 gene-tissue rows.
-Tier 1 contains 894 unique genes and 1185 unique gene-tissue rows (before reference-bias and annotation filters).
-NOTE: Tier 1 contains: 894 unique genes, outside the approximate 100-500 expectation. The ASE-DE shared rule alone contributes 753 genes. No post hoc filtering was applied. Genes were selected based on priority score, ase_dissection target, DE manuscript shortlist, and shared gene specifications. Genes were not filtered for LFSR value for Tier 1.
+- Tier 1 contains 894 unique genes and 1185 unique gene-tissue rows (before reference-bias and annotation filters).
+
+**NOTE:** Tier 1 contains: 894 unique genes, outside the approximate 100-500 expectation. The ASE-DE shared rule alone contributes 753 genes. No post hoc filtering was applied. Genes were selected based on priority score, ase_dissection target, DE manuscript shortlist, and shared gene specifications. Genes were not filtered for LFSR value for Tier 1.
 
 Tier 1 checkpoint passed: each gene_id_base x tissue combination occurs only once.
-      tissue        N
-      Caudate       705
-      DLPFC         205
-      Hippocampus   275
+| Tissue | N |
+|---|---|
+| Caudate | 705 |
+| DLPFC | 205 |
+| Hippocampus | 275 |
 
 Tier 1 evidence-source combinations:
-    tier_sources                                N
-    ase_de_shared                               815
-    ase_dissection|ase_top100                   277
-    de_shortlist                                73
-    ase_de_shared|ase_dissection|ase_top100     20
+| Tier Sources | N |
+|---|---|
+| ase_de_shared | 815 |
+| ase_dissection/ase_top100 | 277 |
+| de_shortlist | 73 |
+| ase_de_shared/ase_dissection/ase_top100 | 20 |
 
-17 of 20 selected Entrez IDs mapped to an Ensembl gene ID
-Parsed 10 MAGMA gene sets and 136 gene-set membership rows.
+- 17 of 20 selected Entrez IDs mapped to an Ensembl gene ID.
+- Parsed 10 MAGMA gene sets and 136 gene-set membership rows.
 
 
 103 Tier 1 targets have no background. Exclude these from the Tier 1 side of enrichment comparisons (use tier1_match_status.tsv.gz):
