@@ -266,6 +266,7 @@ Final tier counts:
 
 Final tier counts by tissue:
 | Tier | Tissue | N |
+|---|---|---|
 | 1 | Caudate | 375 |
 | 1 | DLPFC | 159 |
 | 1 | Hippocampus | 189 |
@@ -279,6 +280,7 @@ Final tier counts by tissue:
 Tier 1:
 Final Tier 1 rows by tissue and assigned-tier evidence scope:
 | Tissue | Assigned Tier Scope | N |
+|---|---|---|
 | Caudate | cross_tissue_target_expansion | 85 |
 | Caudate | cross_tissue_target_expansion|tissue_specific | 14 |
 | Caudate | tissue_specific | 276 |
@@ -314,6 +316,7 @@ Selected MAGMA gene sets:
 
 Tier 2 row counts by tissue:
 | Tissue: DLPFC | N=17 |
+
 Tier 2 evidence-source combinations:
 | Tier_sources: magma_interaction_set | N=17 |
 
