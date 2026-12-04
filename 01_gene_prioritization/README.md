@@ -101,6 +101,8 @@ priority targets**, and what matched background set supports enrichment testing?
 ### Summary Answer
 Tier 1 contains 484 genes of interest among which there are 375 Caudate, 159 DLPFC, and 189 hippocampus gene-region loci selected from ASE dissection targets, the top 100 ASE loci, DE manuscript shortlist and genes with shared ASE/DE signals, of which 620 loci matched to 7 background genes by chromosome, biotype, GTEx eGene status and gene length (±20%), providing 3,550 unique background genes (4,073 gene-region loci) for enrichment testing, evaluated in ±1 Mb cis windows. 
 
+--- 
+
 ### Inputs
 - [ ] List all input files with paths
 | Call tag | Path |
@@ -124,7 +126,9 @@ Outputs from `01.build_gene_tiers.R` and `02.background_match.R` serve as inputs
 - `colocalization/01_gene_prioritization/_m/background_target_loci.tsv.gz`
 - `colocalization/01_gene_prioritization/_m/tier1_match_status.tsv.gz`
 
-Note sample sizes / row counts
+---
+
+## Sample sizes / row counts
 ASE Locus Priority:
 - [ ] Number of rows: 15412
 - [ ] Number of columns: 12
@@ -166,6 +170,8 @@ DE MASH summary:
 
 Background gene x tissue rows: 4073 before deduplication, 4073 after.
 
+--- 
+
 ### Sample Inclusion and Exclusion
 
 | Tier | Rule | Upstream path |
@@ -187,7 +193,9 @@ ASE Dissection Target and Top 100 Locus Priority:
 - Tier 2 checkpoint passed: each gene_id_base x tissue combination occurs only once.
 - Annotation filtering removed 0 gene-tissue rows.
 
-Background Matching:
+---
+
+### Background Matching:
 - Primary cis window (bp): 1000000
 - Reference-bias exclusion mode: ase_evidence_only
 - Reference-bias NA rule: flagged
@@ -202,6 +210,8 @@ Background Matching:
 - GTEx Brain_Caudate_basal_ganglia: 27741 genes, 13190 eGenes (qval < 0.05)
 - GTEx Brain_Frontal_Cortex_BA9: 27892 genes, 12989 eGenes (qval < 0.05)
 - GTEx Brain_Hippocampus: 27218 genes, 9369 eGenes (qval < 0.05)
+
+---
 
 ### Preprocessing
 ASE-DE shared source contains 753 unique genes and 835 gene-tissue rows.
@@ -226,12 +236,15 @@ Tier 1 evidence-source combinations:
 
 - 17 of 20 selected Entrez IDs mapped to an Ensembl gene ID.
 - Parsed 10 MAGMA gene sets and 136 gene-set membership rows.
+- 103 Tier 1 targets have no background. Exclude these from the Tier 1 side of enrichment comparisons (use tier1_match_status.tsv.gz):
 
+---
 
-103 Tier 1 targets have no background. Exclude these from the Tier 1 side of enrichment comparisons (use tier1_match_status.tsv.gz):
 ### Statistical Model
 - [ ] method documented: CS overlap/fine-mapping support by default, optional full coloc only with valid inputs
 - [ ] Primary trait and secondary traits tested
+
+---
 
 ### Covariates
 - [ ] GWAS metadata documented (effect allele, beta/log(OR), SE, EAF/MAF, N, case fraction)
@@ -241,59 +254,74 @@ Tier 1 evidence-source combinations:
 - [ ] threshold strategy documented (CS/PIP support; PP.H4 thresholds only for valid full-coloc)
 
 ### Primary Results
+
 Tier Results (pre-filtering):
+
 Final tier counts:
-    tier    N
-     1      723
-     2      11
-     3      3218
+| Tier | N |
+|---|---|
+| 1 | 723 |
+| 2 | 11 |
+| 3 | 3218 |
 
 Final tier counts by tissue:
-    tier    tissue        N
-     1      Caudate       375
-     1      DLPFC         159
-     1      Hippocampus   189
-     2      DLPFC         11
-     3      Caudate       760
-     3      DLPFC         1184
-     3      Hippocampus   1274
------
+| Tier | Tissue | N |
+| 1 | Caudate | 375 |
+| 1 | DLPFC | 159 |
+| 1 | Hippocampus | 189 |
+| 2 | DLPFC | 11 |
+| 3 | Caudate | 760 |
+| 3 | DLPFC | 1184 |
+| 3 | Hippocampus | 1274 |
+
+---
+
 Tier 1:
 Final Tier 1 rows by tissue and assigned-tier evidence scope:
-      tissue        assigned_tier_scope                               N
-      Caudate       cross_tissue_target_expansion                     85
-      Caudate       cross_tissue_target_expansion|tissue_specific     14
-      Caudate       tissue_specific                                   276
-      DLPFC         cross_tissue_target_expansion                     96
-      DLPFC         cross_tissue_target_expansion|tissue_specific     3
-      DLPFC         tissue_specific                                   60
-      Hippocampus   cross_tissue_target_expansion                     96
-      Hippocampus   cross_tissue_target_expansion|tissue_specific     3
-      Hippocampus   tissue_specific                                   90
+| Tissue | Assigned Tier Scope | N |
+| Caudate | cross_tissue_target_expansion | 85 |
+| Caudate | cross_tissue_target_expansion|tissue_specific | 14 |
+| Caudate | tissue_specific | 276 |
+| DLPFC | cross_tissue_target_expansion | 96 |
+| DLPFC | cross_tissue_target_expansion|tissue_specific | 3 |
+| DLPFC | tissue_specific | 60 |
+| Hippocampus | cross_tissue_target_expansion | 96 |
+| Hippocampus | cross_tissue_target_expansion|tissue_specific | 3 |
+| Hippocampus | tissue_specific | 90 |
 
 Final unique Tier 1 genes: 484
------
+
+---
+
 Tier 2:
+
 Selected MAGMA gene sets:
-    gene_set              N
-    DLPFC_PSI_all         20
-    DLPFC_PSI_negative    10
-    DLPFC_PSI_positive    10
+| Gene_set | N |
+|---|---|
+| DLPFC_PSI_all | 20 |
+| DLPFC_PSI_negative | 10 |
+| DLPFC_PSI_positive | 10 |
 
-MAGMA Tier 2 evidence contains 17 unique genes and 34 gene-set membership rows.
-WGCNA Tier 2 evidence contains 0 unique genes and 0 gene-module membership rows.
+- MAGMA Tier 2 evidence contains 17 unique genes and 34 gene-set membership rows.
+- WGCNA Tier 2 evidence contains 0 unique genes and 0 gene-module membership rows.
 
-NOTE: Tier 2 has no evidence for: Caudate, Hippocampus. 
+**NOTE:** Tier 2 has no evidence for: Caudate, Hippocampus. 
+
 Selected MAGMA set tissues: DLPFC. 
+
 WGCNA high-priority module regions. 
-This reflects the upstream gene-set/module selection, not a filtering step here.
+
+This reflects the upstream gene-set/module selection, not a filtering step.
 
 Tier 2 contains 17 unique genes and 17 unique gene-tissue rows.
+
 Tier 2 row counts by tissue:
-  tissue: DLPFC       N=17
+Tissue: DLPFC       N=17
 Tier 2 evidence-source combinations:
-  tier_sources: magma_interaction_set     N=17
------
+Tier_sources: magma_interaction_set     N=17
+
+---
+
 Tier 3:
 Available ASE peak-window values:
 [1] "early" "late"  "mid"  
