@@ -277,7 +277,8 @@ Final tier counts by tissue:
 
 ---
 
-Tier 1:
+###Tier 1:
+
 Final Tier 1 rows by tissue and assigned-tier evidence scope:
 | Tissue | Assigned Tier Scope | N |
 |---|---|---|
@@ -295,7 +296,7 @@ Final unique Tier 1 genes: 484
 
 ---
 
-Tier 2:
+###Tier 2:
 
 Selected MAGMA gene sets:
 | Gene_set | N |
@@ -326,29 +327,32 @@ Tier 2 evidence-source combinations:
 
 ---
 
-Tier 3:
-Available ASE peak-window values:
-[1] "early" "late"  "mid"  
+###Tier 3:
 
-- ASE Tier 3 evidence contains 4486 unique genes and 7836 gene-tissue rows.
+Available ASE peak-window values: "early" | "late" | "mid"  
 
-Available DE interaction feature types:
-[1] "EXONS"       "GENES"       "PSI"         "TRANSCRIPTS"
+- [ ] ASE Tier 3 evidence contains 4486 unique genes and 7836 gene-tissue rows.
 
-Check: PSI tissue_min_lfsr == min(early, mid, late window LFSR), by tissue:
-    tissue      n_rows      all_equal     n_na_mismatch   n_value_mismatch
-    Caudate     403650      TRUE             0                0
-    DLPFC       403650      TRUE             0                0
-    Hippocampus 403650      TRUE             0                0
+Available DE interaction feature types: "EXONS" | "GENES" | "PSI" | "TRANSCRIPTS"
+
+Check: 
+PSI tissue_min_lfsr == min(early, mid, late window LFSR), by tissue:
+
+| Tissue | N_rows | all_equal | N_NA_mismatch | N_value_mismatch |
+|---|---|---|---|---|
+| Caudate | 403650 | TRUE | 0 | 0 |
+| DLPFC | 403650 | TRUE | 0 | 0 |
+| Hippocampus | 403650 | TRUE | 0 | 0 |
   
 - DE PSI Tier 3 evidence contains 42 unique genes and 50 gene-tissue rows.
 - Final Tier 3 candidate table contains 4520 unique genes and 7883 gene-tissue rows.
 
 Tier 3 source combinations:
-      tier_sources                              N
-      ase_proj3win_lfsr                         7833
-      de_psi_proj3win_lfsr                      47
-      ase_proj3win_lfsr|de_psi_proj3win_lfsr    3
+| Tier Sources | N |
+|---|---|
+| ase_proj3win_lfsr | 7833 |
+| de_psi_proj3win_lfsr | 47 |
+| ase_proj3win_lfsr|de_psi_proj3win_lfsr | 3 |
 
 ---
 
