@@ -315,10 +315,14 @@ Selected MAGMA gene sets:
 - [ ] Tier 2 contains 17 unique genes and 17 unique gene-tissue rows.
 
 Tier 2 row counts by tissue:
-| Tissue: DLPFC | N=17 |
+| Tissue | N |
+|---|---|
+| DLPFC | 17 |
 
 Tier 2 evidence-source combinations:
-| Tier_sources: magma_interaction_set | N=17 |
+| Tier_sources | N |
+|---|---|
+| magma_interaction_set | N=17 |
 
 ---
 
@@ -326,7 +330,7 @@ Tier 3:
 Available ASE peak-window values:
 [1] "early" "late"  "mid"  
 
-ASE Tier 3 evidence contains 4486 unique genes and 7836 gene-tissue rows.
+- ASE Tier 3 evidence contains 4486 unique genes and 7836 gene-tissue rows.
 
 Available DE interaction feature types:
 [1] "EXONS"       "GENES"       "PSI"         "TRANSCRIPTS"
@@ -337,17 +341,18 @@ Check: PSI tissue_min_lfsr == min(early, mid, late window LFSR), by tissue:
     DLPFC       403650      TRUE             0                0
     Hippocampus 403650      TRUE             0                0
   
-DE PSI Tier 3 evidence contains 42 unique genes and 50 gene-tissue rows.
-Final Tier 3 candidate table contains 4520 unique genes and 7883 gene-tissue rows.
+- DE PSI Tier 3 evidence contains 42 unique genes and 50 gene-tissue rows.
+- Final Tier 3 candidate table contains 4520 unique genes and 7883 gene-tissue rows.
 
 Tier 3 source combinations:
       tier_sources                              N
       ase_proj3win_lfsr                         7833
       de_psi_proj3win_lfsr                      47
       ase_proj3win_lfsr|de_psi_proj3win_lfsr    3
-----
 
-Background 
+---
+
+### Background 
 Background pool (GTEx-present genes) by tissue and biotype class:
       tissue        biotype_class       N
       Caudate       protein_coding      15695
@@ -363,7 +368,7 @@ Background pool (GTEx-present genes) by tissue and biotype class:
       Hippocampus   pseudogene          924
       Hippocampus   other               389
 
-Tier 1 gene-tissue targets: 723
+- Tier 1 gene-tissue targets: 723
 
 Tier 1 targets present in GTEx, by tissue:
       tissue      n_targets     n_gtex_tested   frac_gtex_tested
@@ -399,7 +404,7 @@ Length ratio (background / Tier 1) summary:
    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
  0.5021  0.8689  0.9611  0.9683  1.0702  1.4799 
 
-Background gene-tissue loci matched to more than one Tier 1 target: 244 (run once; mapping kept in background_genes.tsv.gz).
+- Background gene-tissue loci matched to more than one Tier 1 target: 244 (run once; mapping kept in `background_genes.tsv.gz`).
 
 Background loci by their own tier (NA = untiered):
       tissue        tier      N
@@ -412,13 +417,13 @@ Background loci by their own tier (NA = untiered):
       Hippocampus   NA        963
 
 Summary:
- Tier 1 gene-tissue targets: 723
- Tier 1 targets matched: 620 (42 with a relaxed length window)
- Background match records: 4340
- Unique background genes: 3550
- Unique background gene-tissue loci (coloc runs): 4073
+- Tier 1 gene-tissue targets: 723
+- Tier 1 targets matched: 620 (42 with a relaxed length window)
+- Background match records: 4340
+- Unique background genes: 3550
+- Unique background gene-tissue loci (coloc runs): 4073
+- Background gene x tissue rows: 4073 before dedupe, 4073 after.
 
-Background gene x tissue rows: 4073 before dedupe, 4073 after.
 Coloc run list by target class and tissue:
     target_class      tissue        n_loci          n_in_enrichment
     tier1             Caudate       375             337
@@ -429,20 +434,23 @@ Coloc run list by target class and tissue:
     background        Hippocampus   1018            1018
 
 - [ ] Table links under `_m/`
+      
+```
 colocalization/01_gene_prioritization/_m/background_genes.tsv.gz
 colocalization/01_gene_prioritization/_m/background_target_loci.tsv.gz
 colocalization/01_gene_prioritization/_m/coloc_target_loci.tsv.gz
 colocalization/01_gene_prioritization/_m/gene_tiers.tsv.gz
 colocalization/01_gene_prioritization/_m/tier1_match_status.tsv.gz
+```
 
-Wrote 4796 loci: /colocalization/01_gene_prioritization/_m/coloc_run_list.tsv
-Wrote 484 unique tier1 genes: /colocalization/01_gene_prioritization/_m/tier1_list.txt. Use --array=1-484%25 for this class.
-Wrote 3550 unique background genes: /colocalization/01_gene_prioritization/_m/background_list.txt. Use --array=1-3550%25 for this class.
+Wrote 4796 loci: `/colocalization/01_gene_prioritization/_m/coloc_run_list.tsv`
+Wrote 484 unique tier1 genes: `/colocalization/01_gene_prioritization/_m/tier1_list.txt.` Use `--array=1-484%25` for this class.
+Wrote 3550 unique background genes: `/colocalization/01_gene_prioritization/_m/background_list.txt.` Use `--array=1-3550%25` for this class.
 
 ### Sensitivity Analyses
-ASE sensitivity bias exclusion
-Final top 100 ranked ASE locus priority genes included genes in original top 100 locus priority list
-Annotation filtering (for chr, pos, ref, alt reference)
+- ASE sensitivity bias exclusion
+- Final top 100 ranked ASE locus priority genes included genes in original top 100 locus priority list
+- Annotation filtering (for chr, pos, ref, alt reference)
 
 28 flagged gene-tissue rows (23 genes) have no ASE-derived source and are removed only under 'gene_wide'.
 Tier migration of flagged rows under 'ase_evidence_only' (NA = dropped):
@@ -467,33 +475,26 @@ Tier sizes under each reference-bias mode (before annotation filtering):
 
 Tier 3 LFSR threshold: 0.05
 
+---
+
 ### Replication or Validation
-ASE sensitivity bias exclusion: Applied reference-bias mode 'ase_evidence_only': removed 4038 gene_tissue rows. 
-PSI window check passed: tissue_min_lfsr equals the minimum of the three projected windows.
+- ASE sensitivity bias exclusion: Applied reference-bias mode 'ase_evidence_only': removed 4038 gene_tissue rows. 
+- PSI window check passed: tissue_min_lfsr equals the minimum of the three projected windows.
 
-### Figures and Tables
-
+---
 
 ### Interpretation
 - [ ] Cautious tissue-appropriate language
 - [ ] Distinguish primary vs exploratory
 
+---
+
 ### Limitations
 GTEx EUR, AD GWAS EUR, BrainSeq mixed ancestry
 
-### Reproducibility
-SLURM job IDs: 
-colocalization/01_gene_prioritization/_m/logs/step_1.9330018.log
-colocalization/01_gene_prioritization/_m/logs/step_2.9330951.log
+---
 
-Script names and HASH:
-colocalization/01_gene_prioritization/_h/01.build_gene_tiers.R: a54552ed 2026-10-08 20:33 Fix bugs and typos in scirpt.
-colocalization/01_gene_prioritization/_h/02.background_match.R: 8a334b1d 2026-10-08 20:48 Input script from colocalization-saved for background_match.R
-colocalization/01_gene_prioritization/_h/03.prep_coloc_list.R: 5cc4e71c 2026-10-08 15:02 Add tier 1 and background list for coloc prep.
-colocalization/01_gene_prioritization/_h/step_1.sh: ed9d8bcb 2026-10-08 20:53 Change job name to show coloc_01_1
-colocalization/01_gene_prioritization/_h/step_2.sh: e592125d 2026-10-08 20:52 Add script for prep coloc list.R script.
-
------
+```
 sessionInfo():
 R version 4.4.3 (2025-02-28)
 Platform: x86_64-conda-linux-gnu
@@ -510,7 +511,11 @@ locale:
 
 time zone: America/Chicago
 tzcode source: system (glibc)
------
+```
+
+---
+
+```
 colocalization/01_gene_prioritization/_h/01.build_gene_tiers.R:
 attached base packages:
 [1] stats4    stats     graphics  grDevices utils     datasets  methods  
@@ -532,8 +537,11 @@ loaded via a namespace (and not attached):
 [22] R.oo_1.27.1             R.utils_2.13.0          R6_2.6.1               
 [25] GenomeInfoDbData_1.2.13 R.methodsS3_1.8.2       tools_4.4.3            
 [28] bit64_4.6.0-1           zlibbioc_1.52.0         cachem_1.1.0  
+```
 
------ 
+---
+
+```
 colocalization/01_gene_prioritization/_h/02.background_match.R:
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -544,7 +552,11 @@ other attached packages:
 loaded via a namespace (and not attached):
 [1] compiler_4.4.3    rprojroot_2.1.1   tools_4.4.3       R.methodsS3_1.8.2
 [5] R.utils_2.13.0    R.oo_1.27.1   
------
+```
+
+---
+
+```
 colocalization/01_gene_prioritization/_h/03.prep_coloc_list.R:
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -555,10 +567,4 @@ other attached packages:
 loaded via a namespace (and not attached):
 [1] compiler_4.4.3    rprojroot_2.1.1   tools_4.4.3       R.methodsS3_1.8.2
 [5] R.utils_2.13.0    R.oo_1.27.1 
-
-### Recommended Manuscript Placement
-- methods
-- supplement
-## Recommended manuscript placement
-
-Methods: gene prioritization criteria (main or supplement); full Tier 3 list supplement only.
+```
