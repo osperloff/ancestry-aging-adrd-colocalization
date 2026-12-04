@@ -18,24 +18,33 @@ priority targets**, and what matched background set supports enrichment testing?
 - Phase 1 complete (`00_inputs/_m/gtex_manifest.tsv` exists)
 - Path registry: [`../common/paths.yaml`](../common/paths.yaml)
 
-## Tier definitions (do not change without mentor sign-off)
+## Tier definitions
 
 | Tier | Rule | Upstream path |
 |---|---|---|
-| **1** | ASE `dissection_target == TRUE` OR top 100 `locus_priority` OR in DE `manuscript_shortlist` OR ASE∩DE `class == shared` | See paths.yaml |
+| **1** | ASE `dissection_target == TRUE` OR top 100 `locus_priority` OR in DE `manuscript_shortlist` OR ASE∩DE `class == shared` | See `paths.yaml` |
 | **2** | Genes in MAGMA sets `DLPFC_PSI_*`, `*_TRANSCRIPT_USAGE_*`, `*_EXON_USAGE_*`; OR genes in WGCNA high-priority modules | MAGMA + WGCNA paths |
 | **3** | ASE proj3win LFSR < 0.05 OR DE PSI proj3win LFSR < 0.05 (exploratory) | mash tables |
 
-**Exclusions:** reference-bias-flagged ASE genes; genes missing from `gene-annotation.tsv`.
+### Definitions: 
+- [ ] ASE: Allele specific expression
+- [ ] DE: differential expression
+- [ ] ASEnDE: Allele specific and differential expression
+- [ ] DLPFC_PSI: Dorsolateral prefrontal cortex percent spliced in
+- [ ] proj3win: lfsr < 0.05 using mash modeling 3 way interaction for age and ancestry across different brain regions
+      
+**Exclusions:** 
+- [ ] reference-bias-flagged ASE genes;
+- [ ] genes missing from `gene-annotation.tsv`.
 
 ## Methods (`_h/`)
 
-| Script | Your task |
+| Script | Task |
 |---|---|
 | `01.build_gene_tiers.R` | Merge upstream tables; assign tier + `tier_sources` tags |
 | `02.background_match.R` | Match Tier-1 genes to background by gene length / chromosome |
 
-## Step-by-step instructions
+## Step-by-step workflow
 
 ### Step 1 — Build tiers
 
@@ -45,7 +54,7 @@ priority targets**, and what matched background set supports enrichment testing?
 4. If a gene qualifies for multiple tiers, assign **lowest tier number** (1 > 2 > 3).
 5. Join `gene-annotation.tsv` for chrom/start/end/strand/gene_name.
 
-**Checkpoint:** Tier 1 size documented (expect ~100–500 depending on overlap); no duplicate gene_id_base × tissue rows unless tissue-specific entries intended.
+**Checkpoint:** Tier 1 size documented (expected ~100–500 depending on overlap); no duplicate gene_id_base × tissue rows unless tissue-specific entries intended.
 
 ### Step 2 — Background matching
 
@@ -80,21 +89,10 @@ For each matched background gene:
 | `_m/coloc_target_loci.tsv.gz` | Tier-1 loci with coordinates and cis windows |
 | `_m/background_target_loci.tsv.gz` | Background loci with coordinates and cis windows |
 
-## Run
-
-```bash
-cd colocalization/01_gene_prioritization/_m
-sbatch ../_h/step_1.sh
-```
-
 ## Interpretation notes
 
 - Tier 1 is the **only** set for primary coloc inference.
 - Document overlap between tiers and upstream modules in README Results.
-
-## Results
-
-## Analysis Summary
 
 ### Biological Question
 Which genes from DE, ASE, and WGCNA should enter colocalization as **pre-specified
@@ -105,56 +103,54 @@ Tier 1 contains 484 genes of interest among which there are 375 Caudate, 159 DLP
 
 ### Inputs
 - [ ] List all input files with paths
-paths <- read_yaml(here("colocalization/common/paths.yaml"))
-config <- read_yaml(here("colocalization/common/coloc_config.yaml"))
+| Call tag | Path |
+|---|---|
+| paths | `read_yaml(here("colocalization/common/paths.yaml"))` |
+| config | `read_yaml(here("colocalization/common/coloc_config.yaml"))` |
 
-Dataset: ase_locus_priority:
-- /ase_analysis/tissue_comparison/06_locus_dissection/_m/locus_priority.tsv.gz
-Dataset: de_manuscript_shortlist
-- /differential_expression/interaction_model/tissue_comparison/07_joint_usage_abundance/_m/prioritization/manuscript_shortlist.tsv
-Dataset: ase_vs_de
-- /ase_analysis/tissue_comparison/03_cross_model_de/_m/ase_vs_de.by_gene_tissue.tsv.gz
+| Dataset | Path |
+|---|---|
+| ase_locus_priority | `/ase_analysis/tissue_comparison/06_locus_dissection/_m/locus_priority.tsv.gz` |
+| de_manuscript_shortlist | `/differential_expression/interaction_model/tissue_comparison/07_joint_usage_abundance/_m/prioritization/manuscript_shortlist.tsv` |
+| ase_vs_de | `/ase_analysis/tissue_comparison/03_cross_model_de/_m/ase_vs_de.by_gene_tissue.tsv.gz` |
+| wgcna_high_priority | `/network_analysis/wgcna/tissue_comparison/06_priority_modules/_m/high_priority_modules.tsv` |
+| wgcna_caudate | `/network_analysis/wgcna/caudate/_m/modules.csv` |
+| wgcna_dlpfc | `/network_analysis/wgcna/dlpfc/_m/modules.csv` |
+| wgcna_hippocampus | `/network_analysis/wgcna/hippocampus/_m/modules.csv` |
+| de_mash_summary | `/differential_expression/interaction_model/tissue_comparison/_m/genes/mash.interaction.summary.tsv.gz`
 
-Dataset: wgcna_high_priority
-- /network_analysis/wgcna/tissue_comparison/06_priority_modules/_m/high_priority_modules.tsv
-Dataset: wgcna_caudate
-- /network_analysis/wgcna/caudate/_m/modules.csv
-Dataset: wgcna_dlpfc
-- /network_analysis/wgcna/dlpfc/_m/modules.csv
-Dataset: wgcna_hippocampus
-- /network_analysis/wgcna/hippocampus/_m/modules.csv
-Dataset: de_mash_summary
-- /differential_expression/interaction_model/tissue_comparison/_m/genes/mash.interaction.summary.tsv.gz
+Outputs from `01.build_gene_tiers.R` and `02.background_match.R` serve as inputs for `03.prep_coloc_list.R`:
+- `colocalization/01_gene_prioritization/_m/coloc_target_loci.tsv.gz`
+- `colocalization/01_gene_prioritization/_m/background_target_loci.tsv.gz`
+- `colocalization/01_gene_prioritization/_m/tier1_match_status.tsv.gz`
 
-Outputs from 01.build_gene_tiers.R and 02.background_match.R serve as inputs for 03.prep_coloc_list.R:
-- colocalization/01_gene_prioritization/_m/coloc_target_loci.tsv.gz
-- colocalization/01_gene_prioritization/_m/background_target_loci.tsv.gz
-- colocalization/01_gene_prioritization/_m/tier1_match_status.tsv.gz
-
-- [ ] Note sample sizes / row counts
+Note sample sizes / row counts
 ASE Locus Priority:
-- Number of rows: 15412
-- Number of columns: 12
-- ASE top-100 source contains 99 unique genes and 297 gene-tissue rows.
-- ASE dissection source contains 99 unique genes and 297 gene-tissue rows.
+- [ ] Number of rows: 15412
+- [ ] Number of columns: 12
+- [ ] ASE top-100 source contains 99 unique genes and 297 gene-tissue rows.
+- [ ] ASE dissection source contains 99 unique genes and 297 gene-tissue rows.
 
 DE Manuscript Shortlist:
-- Number of rows: 79
-- Number of columns: 19
-- Shortlist contains 59 shortlist genes before filtering.
-- DE-shortlist source contains 58 unique genes and 73 gene_tissue rows after QC filtering.
+- [ ] Number of rows: 79
+- [ ] Number of columns: 19
+- [ ] Shortlist contains 59 shortlist genes before filtering.
+- [ ] DE-shortlist source contains 58 unique genes and 73 gene_tissue rows after QC filtering.
 
 ASE vs DE:
-- Number of rows: 39402
-- Number of columns: 13
-- Missing values: none
+- [ ] Number of rows: 39,402
+- [ ] Number of columns: 13
+- [ ] Missing values: none
+
 ASE vs DE class value counts:
-    class       N
-    ASE_only    7001
-    DE_only     3517
-    neither     28049
-    shared      835
-- ASE-DE shared source contains 753 unique genes and 835 gene-tissue rows.
+| Class | N |
+|---|---|
+| ASE_only | 7001 |
+| DE_only | 3517 |
+| neither | 28049 |
+| shared | 835 |
+
+**Summary:** ASE-DE shared source contains 753 unique genes and 835 gene-tissue rows.
 
 WGCNA High Priority:
 - Number of rows: 0
@@ -168,28 +164,28 @@ DE MASH summary:
 - Number of rows: 34627
 - Number of columns: 31
 
-Background gene x tissue rows: 4073 before dedupe, 4073 after.
+Background gene x tissue rows: 4073 before deduplication, 4073 after.
 
 ### Sample Inclusion and Exclusion
 
 | Tier | Rule | Upstream path |
 |---|---|---|
-| **1** | ASE `dissection_target == TRUE` OR top 100 `locus_priority` OR in DE `manuscript_shortlist` OR ASE∩DE `class == shared` | See paths.yaml |
+| **1** | ASE `dissection_target == TRUE` OR top 100 `locus_priority` OR in DE `manuscript_shortlist` OR ASE∩DE `class == shared` | See `paths.yaml` |
 | **2** | Genes in MAGMA sets `DLPFC_PSI_*`, `*_TRANSCRIPT_USAGE_*`, `*_EXON_USAGE_*`; OR genes in WGCNA high-priority modules | MAGMA + WGCNA paths |
 | **3** | ASE proj3win LFSR < 0.05 OR DE PSI proj3win LFSR < 0.05 (exploratory) | mash tables |
 
 **Exclusions:** reference-bias-flagged ASE genes; genes missing from `gene-annotation.tsv`.
 
 ASE Dissection Target and Top 100 Locus Priority: 
-- Score-availability filter removed 4702 rows (65.4%) that passed ref_bias_clean but had missing score.
-- Top 100 genes by priority_rank all have non-missing score values: no shift expected from the new score filter in that subset.
-- This data reflects the top 100 from across three brain regions, not a genome-wide tissue specific locus priority that can be pulled from 'ase_variant_dissection_caudate, hippocampus, DLPFC' files.
+- [ ] Score-availability filter removed 4702 rows (65.4%) that passed `ref_bias_clean` but had missing score.
+- [ ] Top 100 genes by priority_rank all have non-missing score values: no shift expected from the new score filter in that subset.
 
-PSI rows with more than one gene in gene_id: 0
-Applied reference-bias mode 'ase_evidence_only': removed 4038 gene_tissue rows. 
-Tier 2 checkpoint passed: each gene_id_base x tissue combination occurs only once.
-Gene-tissue rows absent from gene-annotation.tsv, by tier:
-Annotation filtering removed 0 gene-tissue rows.
+**Summary:** This data reflects the top 100 genes from across three brain regions, not a genome-wide tissue specific locus priority that can be pulled from '`ase_variant_dissection_caudate`, `hippocampus`, `DLPFC`' files.
+
+- PSI rows with more than one gene in gene_id: 0
+- Reference-bias exclusion (`ase_evidence_only`): removed 4038 gene_tissue rows. 
+- Tier 2 checkpoint passed: each gene_id_base x tissue combination occurs only once.
+- Annotation filtering removed 0 gene-tissue rows.
 
 Background Matching:
 - Primary cis window (bp): 1000000
