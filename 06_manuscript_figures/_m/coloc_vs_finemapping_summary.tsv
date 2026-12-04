@@ -1,0 +1,9 @@
+set_label	category	N	fraction	fisher_p_both_tier1_vs_background
+"Tier 1 (50 loci, 36 genes)"	"Both"	1	0.02	0.225178708707675
+"Tier 1 (50 loci, 36 genes)"	"coloc only"	0	0	0.225178708707675
+"Tier 1 (50 loci, 36 genes)"	"Fine-mapping only"	12	0.24	0.225178708707675
+"Tier 1 (50 loci, 36 genes)"	"Neither"	37	0.74	0.225178708707675
+"Background (368 loci, 317 genes)"	"Both"	1	0.00271739130434783	0.225178708707675
+"Background (368 loci, 317 genes)"	"coloc only"	2	0.00543478260869565	0.225178708707675
+"Background (368 loci, 317 genes)"	"Fine-mapping only"	83	0.22554347826087	0.225178708707675
+"Background (368 loci, 317 genes)"	"Neither"	282	0.766304347826087	0.225178708707675

@@ -1,0 +1,55 @@
+*.vcf
+*.vcf.gz
+*.vcf.gz.tbi
+*.bim
+*.bed
+*.fam
+*.tmp
+*.bak
+
+.ipynb_checkpoints/
+__pycache__/
+
+# Intermediate / regenerable analysis outputs (do not track)
+*.log
+*.out
+*.parquet
+*.pickle
+*.rds
+*.RData
+*.bed.gz
+*.annot.gz
+*.sumstats.gz
+*.l2.ldscore.gz
+*.l2.M
+*.l2.M_5_50
+*.eigenvec
+*.eigenval
+*.ldcts
+*.tbi
+# raw downloaded GWAS summary stats (LDSC inputs; large, re-downloadable)
+**/ldsc_seg/_m/raw/
+# tensorQTL / plink prep intermediates (regenerable; may carry sample IDs)
+combined_covariates.txt
+geno_keep.txt
+
+# AI coding-tool config and generated markdown (do not track)
+.codex
+.codex/
+.cursor/
+.claude/
+AGENTS.md
+CLAUDE.local.md
+
+*.fb.tsv
+*.msp.tsv
+*.rfmix.Q
+*.sis.tsv
+
+*txt.gz
+*tsv.gz
+
+settings.local.json
+protected-data/
+extensions.json
+

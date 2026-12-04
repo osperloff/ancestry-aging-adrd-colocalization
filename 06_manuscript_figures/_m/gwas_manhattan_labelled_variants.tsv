@@ -1,0 +1,5 @@
+gene_name	tissues	variant_id	chr	pos	ref	effect_allele	beta_alt	se	pval	genome_wide_significant	effect_direction	max_PP.H4	pp90	SNP.PP.H4
+"TSPAN14"	"DLPFC"	"chr10_80494228_C_T_b38"	"chr10"	80494228	"C"	"T"	0.0791	0.0103	1.329e-14	TRUE	"ALT increases AD risk"	0.976236937937695	TRUE	0.106461056156144
+"PGBD1"	"DLPFC"	"chr6_28259100_G_A_b38"	"chr6"	28259100	"G"	"A"	-0.0446	0.0082	5.8e-08	FALSE	"ALT decreases AD risk"	0.855498190065648	FALSE	0.2118315653754
+"EARS2"	"Caudate"	"chr16_23518719_TA_T_b38"	"chr16"	23518719	"TA"	"T"	0.0557	0.0118	2.5e-06	FALSE	"ALT increases AD risk"	0.915003605327674	TRUE	0.145388442164645
+"SFI1"	"DLPFC"	"chr22_31522687_C_T_b38"	"chr22"	31522687	"C"	"T"	-0.0395	0.0099	6.014e-05	FALSE	"ALT decreases AD risk"	0.885235419805771	FALSE	0.0527006862272635

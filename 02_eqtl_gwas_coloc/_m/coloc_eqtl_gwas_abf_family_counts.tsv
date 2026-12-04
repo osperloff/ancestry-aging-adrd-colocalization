@@ -1,0 +1,4 @@
+tissue	n_abf_tested	n_cs_overlap_complete	n_cs_supported	n_pp80	n_pp90
+"Caudate"	345	103	84	1	1
+"DLPFC"	133	47	45	3	1
+"Hippocampus"	154	47	41	0	0

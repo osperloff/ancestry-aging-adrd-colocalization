@@ -1,0 +1,37 @@
+# Shared path registry for colocalization modules
+# Students: load these paths in your scripts; do not hardcode elsewhere.
+
+upstream:
+  ase_locus_priority: ase_analysis/tissue_comparison/06_locus_dissection/_m/locus_priority.tsv.gz
+  ase_variant_dissection_caudate: ase_analysis/tissue_comparison/06_locus_dissection/_m/variant_dissection.caudate.tsv.gz
+  ase_variant_dissection_dlpfc: ase_analysis/tissue_comparison/06_locus_dissection/_m/variant_dissection.dlpfc.tsv.gz
+  ase_variant_dissection_hippocampus: ase_analysis/tissue_comparison/06_locus_dissection/_m/variant_dissection.hippocampus.tsv.gz
+  ase_vs_de: ase_analysis/tissue_comparison/03_cross_model_de/_m/ase_vs_de.by_gene_tissue.tsv.gz
+  gtex_ase_intersection: ase_analysis/tissue_comparison/07_gtex_overlap/_m/gtex_ase_intersection.tsv.gz
+  de_manuscript_shortlist: differential_expression/interaction_model/tissue_comparison/07_joint_usage_abundance/_m/prioritization/manuscript_shortlist.tsv
+  de_mash_summary: differential_expression/interaction_model/tissue_comparison/_m/genes/mash.interaction.summary.tsv.gz
+  de_interaction_results: differential_expression/interaction_model/tissue_comparison/00_summary_table/_m/age_ancestry.interaction_results.tsv.gz
+  magma_gene_sets: differential_expression/interaction_model/tissue_comparison/13_gwas_magma/_m/interaction_gene_sets.txt
+  magma_gene_sets_meta: differential_expression/interaction_model/tissue_comparison/13_gwas_magma/_m/interaction_gene_sets_meta.tsv
+  wgcna_high_priority: network_analysis/wgcna/tissue_comparison/06_priority_modules/_m/high_priority_modules.tsv
+  wgcna_modules_caudate: network_analysis/wgcna/caudate/_m/modules.csv
+  wgcna_modules_dlpfc: network_analysis/wgcna/dlpfc/_m/modules.csv
+  wgcna_modules_hippocampus: network_analysis/wgcna/hippocampus/_m/modules.csv
+  gene_annotation: inputs/brainseq/counts/gene-annotation.tsv
+  gwas_traits: differential_expression/interaction_model/tissue_comparison/13_gwas_magma/_h/gwas_traits.tsv
+
+colocalization:
+  gtex_manifest: colocalization/00_inputs/_m/gtex_manifest.tsv
+  sqtl_gene_map: colocalization/00_inputs/_m/sqtl_gene_map.tsv.gz
+  gwas_coloc_dir: colocalization/00_inputs/_m/gwas_coloc
+  gene_tiers: colocalization/01_gene_prioritization/_m/gene_tiers.tsv.gz
+  background_genes: colocalization/01_gene_prioritization/_m/background_genes.tsv.gz
+  background_targets: colocalization/01_gene_prioritization/_m/background_target_loci.tsv.gz
+  coloc_targets: colocalization/01_gene_prioritization/_m/coloc_target_loci.tsv.gz
+  eqtl_gwas_full: colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_full.tsv.gz
+  eqtl_gwas_summary: colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_summary.tsv
+  eqtl_gwas_abf_dir: colocalization/02_eqtl_gwas_coloc/_m/abf
+  sqtl_gwas_full: colocalization/03_sqtl_gwas_coloc/_m/coloc_sqtl_gwas_full.tsv.gz
+  ase_gtex_cs_overlap: colocalization/04_ase_gtex_variant_coloc/_m/ase_gtex_cs_overlap.tsv.gz
+  integrated_master: colocalization/05_cross_omic_integration/_m/integrated_coloc_master.tsv.gz
+  coloc_enrichment: colocalization/05_cross_omic_integration/_m/coloc_enrichment.tsv
