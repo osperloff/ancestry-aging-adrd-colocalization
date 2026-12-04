@@ -305,20 +305,17 @@ Selected MAGMA gene sets:
 - MAGMA Tier 2 evidence contains 17 unique genes and 34 gene-set membership rows.
 - WGCNA Tier 2 evidence contains 0 unique genes and 0 gene-module membership rows.
 
-**NOTE:** Tier 2 has no evidence for: Caudate, Hippocampus. 
+**NOTE:** Tier 2 has no evidence for Caudate or Hippocampus. 
 
-Selected MAGMA set tissues: DLPFC. 
-
-WGCNA high-priority module regions. 
-
-This reflects the upstream gene-set/module selection, not a filtering step.
-
-Tier 2 contains 17 unique genes and 17 unique gene-tissue rows.
+- [ ] Selected MAGMA set tissues: DLPFC.
+- [ ] WGCNA high-priority module regions.
+- [ ] This reflects the upstream gene-set/module selection, not a filtering step.
+- [ ] Tier 2 contains 17 unique genes and 17 unique gene-tissue rows.
 
 Tier 2 row counts by tissue:
-Tissue: DLPFC       N=17
+| Tissue: DLPFC | N=17 |
 Tier 2 evidence-source combinations:
-Tier_sources: magma_interaction_set     N=17
+| Tier_sources: magma_interaction_set | N=17 |
 
 ---
 
