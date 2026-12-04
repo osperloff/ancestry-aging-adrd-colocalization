@@ -187,7 +187,10 @@ Quality control:
 Environment: conda activate `/lab_repo/opt/envs/rnaseq` 
 SLURM Jobs hidden
 
+---
+
 ## Environment (sessionInfo): 
+```
 R version 4.4.3 (2025-02-28)
 Platform: x86_64-conda-linux-gnu
 Running under: Red Hat Enterprise Linux 8.10 (Ootpa)
@@ -203,7 +206,11 @@ locale:
 
 time zone: America/Chicago
 tzcode source: system (glibc)
+```
+
 -----
+
+```
 colocalization/00_inputs/_h/01.gtex_manifest_qc.R:
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -213,7 +220,11 @@ other attached packages:
 
 loaded via a namespace (and not attached):
 [1] compiler_4.4.3  rprojroot_2.1.1
+```
+
 -----
+
+```
 colocalization/00_inputs/_h/02.extract_sqtl_groups.R:
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -224,7 +235,11 @@ other attached packages:
 loaded via a namespace (and not attached):
 [1] compiler_4.4.3    rprojroot_2.1.1   tools_4.4.3       R.methodsS3_1.8.2
 [5] R.utils_2.13.0    R.oo_1.27.1     
+```
+
 -----
+
+```
 colocalization/00_inputs/_h/03.prep_gwas_loci.R:
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -239,3 +254,6 @@ loaded via a namespace (and not attached):
  [9] generics_0.1.4   bit64_4.6.0-1    lifecycle_1.0.4  cli_3.6.5       
 [13] vctrs_0.6.5      withr_3.0.2      compiler_4.4.3   rprojroot_2.1.1 
 [17] tools_4.4.3      purrr_1.1.0      pillar_1.11.1    rlang_1.1.6     
+```
+
+---
