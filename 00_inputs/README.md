@@ -23,7 +23,7 @@ colocalization in matched BrainSeq tissues?
 
 ## Methods (`_h/`)
 
-| Script | Your task |
+| Script | task |
 |---|---|
 | `01.gtex_manifest_qc.R` | Scan `inputs/gtex/`; verify 78 brain files; record paths and optional sample N from upstream covariates |
 | `02.extract_sqtl_groups.R` | Link or extract `*.sQTL_phenotype_groups.txt.gz` for 3 matched tissues → `sqtl_gene_map.tsv.gz` |
@@ -34,10 +34,9 @@ colocalization in matched BrainSeq tissues?
 ### Step 1 — GTEx manifest QC
 
 1. Open [`01.gtex_manifest_qc.R`](_h/01.gtex_manifest_qc.R).
-2. Complete each `# TODO` block.
-3. For each of 13 brain tissues, confirm 6 file types exist (eGenes, eQTL SuSiE, eQTL signif, sGenes, sQTL SuSiE, sQTL signif).
-4. Optionally read sample N from:
-   `/projects/b1213/resources/public_data/gtex_v11/GTEx_Analysis_v11_eQTL_covariates/`
+2. For each of 13 brain tissues, confirm 6 file types exist (eGenes, eQTL SuSiE, eQTL signif, sGenes, sQTL SuSiE, sQTL signif).
+3. Read sample N from:
+   `/lab_repo/gtex_v11/GTEx_Analysis_v11_eQTL_covariates/`
 
 **Checkpoint:** `gtex_manifest.tsv` has 78 rows with `exists == TRUE`.
 
@@ -45,7 +44,7 @@ colocalization in matched BrainSeq tissues?
 
 1. sQTL groups files live upstream, not in `inputs/gtex/`:
    ```
-   /projects/b1213/resources/public_data/gtex_v11/GTEx_Analysis_v11_sQTL_phenotype_matrices/
+   /lab_repo/gtex_v11/GTEx_Analysis_v11_sQTL_phenotype_matrices/
    ```
 2. For each matched tissue, parse phenotype_groups → gene_id mapping.
 3. Add `gene_id_base` via `strip_ver()`.
@@ -55,7 +54,7 @@ colocalization in matched BrainSeq tissues?
 ### Step 3 — GWAS harmonization
 
 1. Start from `gwas_traits.tsv` — **AD primary** (`bellenguez2022`, hg38).
-2. Standardize columns → schema in [`../templates/output_schemas.md`](../templates/output_schemas.md).
+2. Standardize columns → schema in [`../templates/output_schemas.md`](../templates/output_schemas.md). # Hidden from public Git Repo
 3. Build `variant_id` as `{chr}_{pos}_{ref}_{alt}_b38` to match GTEx.
 4. For hg19 traits (MDD, ASD): liftOver or use harmonized hg38 versions if available.
 5. Remove or flag palindromic ambiguous SNPs when allele frequency cannot resolve
@@ -72,50 +71,43 @@ document N, case fraction, EAF/MAF source, and allele-harmonization status.
 | `_m/sqtl_gene_map.tsv.gz` | sQTL phenotype → gene |
 | `_m/gwas_coloc/ad.tsv.gz` | Primary AD harmonized sumstats |
 | `_m/gwas_coloc/{trait}.tsv.gz` | Secondary traits (optional) |
-| `_m/logs/` | SLURM logs |
-
-## Run
-
-```bash
-cd colocalization/00_inputs/_m
-sbatch ../_h/step_1.sh   # 01.gtex_manifest_qc.R
-sbatch ../_h/step_2.sh   # 02.extract_sqtl_groups.R
-sbatch ../_h/step_3.sh   # 03.prep_gwas_loci.R
-```
+| `_m/logs/` | SLURM logs | # Hidden from public Git Repo
 
 ## Troubleshooting
 
 | Issue | Suggestion |
 |---|---|
-| Broken symlink in inputs/gtex | Re-link from `/projects/b1213/resources/public_data/gtex_v11/` |
-| sQTL groups missing | Extract from `archives/GTEx_Analysis_v11_sQTL_groups.tar` |
+| Broken symlink in inputs/gtex | Re-link from `/lab_repo/resources/public_data/gtex_v11/` | # Hidden from public Git Repo
+| sQTL groups missing | Extract from `archives/GTEx_Analysis_v11_sQTL_groups.tar` | # Hidden from public Git Repo
 | Allele mismatch with GTEx | Flip beta/sign; document flip rate in README |
 | hg19 GWAS | Lift to hg38 before coloc |
-
-## Results
-NA
-
-## Analysis Summary
-NA
 
 ### Biological Question
 This module provides quality control and normalization of GWAS data to establish viable input data, checked for consistencies, errors, alignment harmonization with GTEx data, statistical data, and other necessary information for downstream biological and colocalization analysis. 
 
-### Summary Answer
+### Summary 
 The data in this module supports that the harmonized GWAS data uses a consistent references and effect allele structure, with corresponding beta, effect allele frequency and consistent ENSEMBL ID (variant_id) formatting; over 99% of GWAS data is aligned for colocalization and GTEx eQTL/sQTL overlap analysis.
 
+---  
+
 ### Inputs
-- gtex_dir <- here("inputs/gtex")
-- cov_dir <- "/projects/b1213/resources/public_data/gtex_v11 / GTEx_Analysis_v11_eQTL_covariates"
-- tissue_map <- read_yaml(here("colocalization/common/region_tissue_map.yaml"))
-- traits_file <- here("colocalization/common/gwas_traits.tsv")
-- outdir      <- here("colocalization/00_inputs/_m/gwas_coloc")
+| File | Path |
+|---|---|
+| gtex_dir | `here("inputs/gtex")` |
+| cov_dir | `/lab_repo/resources/public_data/gtex_v11 / GTEx_Analysis_v11_eQTL_covariates` | # Hidden from public Git Repo
+| tissue_map | `read_yaml(here("colocalization/common/region_tissue_map.yaml"))` |
+| traits_file | `here("colocalization/common/gwas_traits.tsv")` |
+| outdir | `here("colocalization/00_inputs/_m/gwas_coloc")` |
 
 Note sample sizes / row counts
-- Tissues from YAML: 13 | file types from YAML: 6
-- Brain_.* files in gtex_dir: 78 | in manifest: 78
-- Manifest rows: 78 | expected from YAML: 78 | reference: 78 (13 tissues x 6 file types)
-- N range: 42140-487511; median case fraction: 0.176
+| Object | size/count | condition | size/count | addendum | size/count |
+|---|---|---|---|---|---|
+| Tissues from YAML | 13 | file types from YAML | 6 |
+| Brain_.* files in gtex_dir | 78 | in manifest | 78 |
+| Manifest rows | 78 | expected from YAML | 78 | reference | 78 (13 tissues x 6 file types) |
+| N range | 42,140 - 487,511 | median case fraction | 0.176 |
+
+--- 
 
 ### Sample Inclusion and Exclusion
 -     EAF source: GWAS Catalog hm_effect_allele_frequency
@@ -123,61 +115,68 @@ Note sample sizes / row counts
 
 Exclusion counts (missing coords, insufficient variant overlap, etc.)
 Inclusion: 
--    Number of rows after QC: 20848384
+-    Number of rows after QC: 20,848,384
 -    Number of retained flipped variants (re-oriented to GTEx ALT): 128
+
 Exclusion: 
 -    Missing beta/SE/effect-allele rate before filtering: 0.131%
-QC-removed rows written to: /gpfs/projects/p32505/users/sula/ancestry-aging-adrd-risk/colocalization/00_inputs/_m/gwas_coloc/ad.qc_removed_variants.tsv.gz
--    Conflicting duplicate GWAS variant IDs: 3750
-Conflicting duplicate audit file: /gpfs/projects/p32505/users/sula/ancestry-aging-adrd-risk/colocalization/00_inputs/_m/gwas_coloc/ad.conflicting_duplicate_variants.tsv.gz
--     Rows removed during QC (including unparseable IDs): 252638
+
+QC-removed rows written to: `/lab_repo/ancestry-aging-adrd-risk/colocalization/00_inputs/_m/gwas_coloc/ad.qc_removed_variants.tsv.gz`
+-    Conflicting duplicate GWAS variant IDs: 3,750
+
+Conflicting duplicate audit file: `/gpfs/projects/p32505/users/sula/ancestry-aging-adrd-risk/colocalization/00_inputs/_m/gwas_coloc/ad.conflicting_duplicate_variants.tsv.gz`
+
+QC notes:
+-     Rows removed (including unparseable IDs): 252,638
 -     QC removal percentage: 1.2%
 
+---
 
-### Preprocessing
+## Preprocessing
 - [ ] Harmonization steps (build, allele coding, variant ID format)
-- Harmonization QC summary:
-   harmonization_status        N      percent
-1:              aligned 20855756 9.933213e+01
-2:  palindromic_removed   112662 5.365884e-01
-3:   missing_statistics    27435 1.306679e-01
-4:              flipped      128 6.096405e-04
+
+### Harmonization QC summary:
+| Harmonization Status | N | Percent |
+|---|---|---|
+| Aligned | 20,855,756 | 9.933213e+01 |
+| Palindromic Removed | 112,662 | 5.365884e-01 |
+| Missing Statistics | 27,435 | 1.306679e-01 |
+| Flipped | 128 | 6.096405e-04 |
+
+### Definitions:
 - other_allele: ref
 - effect_allele: alt
 - Build GRCh38
 - variant_ID: chr_pos_ref_alt_b38
 
-### Statistical Model
-NA
-
 ### Covariates
 GWAS metadata documented (effect allele, beta/log(OR), SE, EAF/MAF, N, case fraction)
 
-### Multiple Testing
-NA
+___
 
 ### Primary Results
 - [ ] Table links under `_m/`
-- ad.conflicting_duplicate_variants.tsv.gz
-- ad.qc_removed_variants.tsv.gz
-- ad.tsv.gz
-- ad.nparseable_variant_ids.tsv.gz
+- `ad.conflicting_duplicate_variants.tsv.gz`
+- `ad.qc_removed_variants.tsv.gz`
+- `ad.tsv.gz`
+- `ad.nparseable_variant_ids.tsv.gz`
 
 ### Sensitivity Analyses
 - [ ] Which sensitivities were run (if any)
 - Trait ID: AD
 - Conflicting duplicate variants (recorded)
 - Unparseable variants (recorded)
-- Quality control: ambiguous or missing allele, palindromic (palindrome_freq_cutoff = 0.42), unmatched variants, beta (based on effect orientation), missing statistics, MAF: pmin(eaf, 1 - eaf), GTEx match (chr, pos, ref, alt, bld)
 
-### Replication or Validation
-NA
+Quality control:
+- [ ] ambiguous or missing allele
+- [ ] palindromic (palindrome_freq_cutoff = 0.42)
+- [ ] unmatched variants
+- [ ] beta (based on effect orientation)
+- [ ] missing statistics
+- [ ] MAF: pmin(eaf, 1 - eaf)
+- [ ] GTEx match (chr, pos, ref, alt, bld)
 
-### Figures and Tables
-NA
-
-### Interpretation
-NA
+--- 
 
 ### Limitations
 - GTEx EUR, AD GWAS EUR
