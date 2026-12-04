@@ -179,24 +179,15 @@ Quality control:
 --- 
 
 ### Limitations
-- GTEx EUR, AD GWAS EUR
+- GTEx EUR
+- AD GWAS EUR
+- No LD data for AFR ancestry
 
-### Reproducibility
-Environment: conda activate /projects/p32505/opt/envs/rnaseq
-SLURM Job IDs: 
-colocalization/00_inputs/_m/logs/step_1.9326151.log
-colocalization/00_inputs/_m/logs/step_2.9327604.log
-colocalization/00_inputs/_m/logs/step_3.9327809.log
+### Reproducibility (Full name hidden from Git Repo)
+Environment: conda activate `/lab_repo/opt/envs/rnaseq` 
+SLURM Jobs hidden
 
-Script names with Git HASH: 
-colocalization/00_inputs/_h/01.gtex_manifest_qc.R: e8a9b437 2026-10-08 15:15 Add completed script from colocalization-saved branch.
-colocalization/00_inputs/_h/02.extract_sqtl_groups.R: 290739f4 2026-10-09 13:59 Fix & to $ for configuration call.
-colocalization/00_inputs/_h/03.prep_gwas_loci.R: 483ea47b 2026-10-08 15:46 Fix stray errors.
-step_1.9326151.log: c8e8bb50 2026-10-09 13:30 Adjust header.
-step_2.9327604.log: 1d3df648 2026-10-08 20:05 Final commit for .R script pipeline.
-step_3.9327809.log: e3cb3a3f 2026-07-09 17:21 Adding student guided work for colocalization
-
-sessionInfo: 
+## Environment (sessionInfo): 
 R version 4.4.3 (2025-02-28)
 Platform: x86_64-conda-linux-gnu
 Running under: Red Hat Enterprise Linux 8.10 (Ootpa)
@@ -248,9 +239,3 @@ loaded via a namespace (and not attached):
  [9] generics_0.1.4   bit64_4.6.0-1    lifecycle_1.0.4  cli_3.6.5       
 [13] vctrs_0.6.5      withr_3.0.2      compiler_4.4.3   rprojroot_2.1.1 
 [17] tools_4.4.3      purrr_1.1.0      pillar_1.11.1    rlang_1.1.6     
-### Recommended Manuscript Placement
-Methods: GTEx v11 asset description and GWAS harmonization (supplement).
-
-## Recommended manuscript placement
-
-Methods: GTEx v11 asset description and GWAS harmonization (supplement).
