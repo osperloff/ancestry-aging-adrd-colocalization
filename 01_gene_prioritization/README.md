@@ -352,7 +352,7 @@ Tier 3 source combinations:
 |---|---|
 | ase_proj3win_lfsr | 7833 |
 | de_psi_proj3win_lfsr | 47 |
-| ase_proj3win_lfsr|de_psi_proj3win_lfsr | 3 |
+| ase_proj3win_lfsr/de_psi_proj3win_lfsr | 3 |
 
 ---
 
