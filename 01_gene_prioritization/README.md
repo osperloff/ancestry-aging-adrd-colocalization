@@ -456,8 +456,12 @@ colocalization/01_gene_prioritization/_m/tier1_match_status.tsv.gz
 ```
 
 Wrote 4796 loci: `/colocalization/01_gene_prioritization/_m/coloc_run_list.tsv`
+
 Wrote 484 unique tier1 genes: `/colocalization/01_gene_prioritization/_m/tier1_list.txt.` Use `--array=1-484%25` for this class.
+
 Wrote 3550 unique background genes: `/colocalization/01_gene_prioritization/_m/background_list.txt.` Use `--array=1-3550%25` for this class.
+
+---
 
 ### Sensitivity Analyses
 - ASE sensitivity bias exclusion
@@ -465,6 +469,7 @@ Wrote 3550 unique background genes: `/colocalization/01_gene_prioritization/_m/b
 - Annotation filtering (for chr, pos, ref, alt reference)
 
 28 flagged gene-tissue rows (23 genes) have no ASE-derived source and are removed only under 'gene_wide'.
+
 Tier migration of flagged rows under 'ase_evidence_only' (NA = dropped):
 | Tier Before | Tier_ase_evidence_only | N |
 |---|---|---|
@@ -475,7 +480,7 @@ Tier migration of flagged rows under 'ase_evidence_only' (NA = dropped):
 | 3 | NA | 3576 |
 
 Tier sizes under each reference-bias mode (before annotation filtering):
-| mode | tier | gene_tissue_rows | unique_genes |
+| Mode | Tier | Gene tissue rows | Unique genes |
 |---|---|---|---|
 | ase_evidence_only | 1 | 723 | 484 |
 | ase_evidence_only | 2 | 11 | 11 |
