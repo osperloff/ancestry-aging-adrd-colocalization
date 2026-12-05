@@ -310,6 +310,7 @@ Loci with a `coloc.abf` posterior: 4684 of 4796
 ---
 
 - [ ] Table links under `_m/`
+
 | Data | Path | Rows |
 |---|---|---|
 | Credibe-set summary written | `eqtl_gwas_cs_summary.tsv.gz` | 2100 rows |
@@ -320,8 +321,8 @@ Loci with a `coloc.abf` posterior: 4684 of 4796
 | Exemplar loci | `exemplar_loci.tsv` | 10 genes; top 3 flagged as figure candidates |
 | Merged results | `coloc_eqtl_gwas_merged.tsv.gz` | 4796 rows |
 | Summary counts written | `coloc_eqtl_gwas_summary_counts.tsv` | 4073 across 3550 genes, Expected loci: 4073, missing: 0, not in target file: 0 |
-| `coloc.abf` family counts written | `coloc_eqtl_gwas_abf_family_counts.tsv` | |
-| Primary summary written | `coloc_eqtl_gwas_summary.tsv` | |
+| `coloc.abf` family counts written | `coloc_eqtl_gwas_abf_family_counts.tsv` | NA |
+| Primary summary written | `coloc_eqtl_gwas_summary.tsv` | NA |
 
 
 ### Sensitivity Analyses
