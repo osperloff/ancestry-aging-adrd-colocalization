@@ -336,11 +336,13 @@ Loci with a `coloc.abf` posterior: 4684 of 4796
 NA
 
 ### Figures and Tables
+```
 colocalization/02_eqtl_gwas_coloc/_m/exemplar_loci.tsv
 colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_tier1_ranked.tsv
 colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_summary.tsv
 colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_summary_counts.tsv
 colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_abf_family_counts.tsv
+```
 
 ### Interpretation
 - [ ] Cautious tissue-appropriate language
@@ -349,40 +351,9 @@ colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_abf_family_counts.tsv
 ### Limitations
 GTEx EUR, AD GWAS EUR, BrainSeq African-American ancestry
 
-### Reproducibility
-- [ ] Script names, SLURM job IDs, conda env, sessionInfo excerpt
-- step_1.9331163.log (rnaseq)
-- coloc_02_2_background.9335765_103550.log (rnaseq)
-- coloc_02_2_tier1.9335697_1-484.log (rnaseq)
-- coloc_02_3_background.9510537_1-3550.log (coloc) 
-- coloc_02_3_tier1.9510598_1-484.log (coloc)
-- step_4.9515937.log (rnaseq)
-- step_5.9516360.log (rnaseq)
-- step_6.9516523.log (rnaseq)
+---
 
-Script names and Hash:
-colocalization/02_eqtl_gwas_coloc/_h/01.run_coloc_susie.R: 85da72c5 2026-10-09 10:40 Add new output file name to header summary.
-colocalization/02_eqtl_gwas_coloc/_h/02.prep_coloc_abf.R: 086fae01 2026-10-08 14:40 Added changes and bug fixes to script. Checked if parse errors occur before commit.
-colocalization/02_eqtl_gwas_coloc/_h/03.run_coloc_abf.R: ec0fd37d 2026-10-11 13:21 Requires arrow for tsv.gz file loading.
-colocalization/02_eqtl_gwas_coloc/_h/04.combine_coloc_abf.R: 7e63e41c 2026-10-09 11:19 Update header for accurate file paths and use.
-colocalization/02_eqtl_gwas_coloc/_h/05.summarize_results.R: d1de3cd4 2026-10-11 14:32 Correct script bug n_cs_overlap_complete.
-colocalization/02_eqtl_gwas_coloc/_h/06.exemplar_loci.R: dc988586 2026-10-09 12:57 Check for typos that would stop script.
-colocalization/02_eqtl_gwas_coloc/_h/step_1.sh: bfeacaec 2026-10-09 14:43 Change account and partition for job to run.
-colocalization/02_eqtl_gwas_coloc/_h/step_2_background.sh: 5c3468fd 2026-10-09 15:22 Fix path name for gene_list.
-colocalization/02_eqtl_gwas_coloc/_h/step_2_tier1.sh: 624ab34c 2026-10-09 15:16 Add tier 1 script for array.
-colocalization/02_eqtl_gwas_coloc/_h/step_3_background.sh: 0b706c9f 2026-10-09 15:44 Create step 3 for background array coloc.
-colocalization/02_eqtl_gwas_coloc/_h/step_3_tier1.sh: e221528f 2026-10-09 15:43 Create step 3 for coloc tier1.
-colocalization/02_eqtl_gwas_coloc/_h/step_4.sh: 31e7ca7e 2026-10-09 15:57 Update log name at output.
-colocalization/02_eqtl_gwas_coloc/_h/step_5.sh: d0aeb382 2026-10-09 15:57 Add script for summarizing results.
-colocalization/02_eqtl_gwas_coloc/_h/step_6.sh: 2ac84044 2026-10-09 16:00 Add step 6 script for exemplar loci.
-colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_abf_family_counts.tsv: 6fdc1dc1 2026-10-12 13:03 Summary abf counts used for results.
-d59f171d 2026-10-12 13:03 Summary counts used for results.
-363396ac 2026-10-12 13:05 coloc summary results.
-584e0a70 2026-10-12 13:04 tier 1 ranked results.
-18d8c490 2026-10-12 13:02 exemplar loci used for results
-5cfe0718 2026-10-12 13:06 Background coloc results.
-fd9d561a 2026-10-12 13:06 Combined tier 1 coloc results.
------
+```
 sessionInfo()
 01.run_coloc_susie.R
 attached base packages:
@@ -397,7 +368,11 @@ loaded via a namespace (and not attached):
  [9] lifecycle_1.0.4   cli_3.6.5         R.methodsS3_1.8.2 vctrs_0.6.5      
 [13] compiler_4.4.3    R.oo_1.27.1       rprojroot_2.1.1   tools_4.4.3      
 [17] purrr_1.1.0       rlang_1.1.6   
------
+```
+
+---
+
+```
 02.prep_coloc_abf.R
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -412,7 +387,11 @@ loaded via a namespace (and not attached):
 [13] lifecycle_1.0.4   cli_3.6.5         R.methodsS3_1.8.2 vctrs_0.6.5      
 [17] withr_3.0.2       compiler_4.4.3    R.oo_1.27.1       rprojroot_2.1.1  
 [21] tools_4.4.3       purrr_1.1.0       pillar_1.11.1     rlang_1.1.6      
------
+```
+
+---
+
+```
 03.run_coloc_abf.R
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -432,8 +411,11 @@ loaded via a namespace (and not attached):
 [29] grid_4.4.3         irlba_2.3.7        lifecycle_1.0.5    vctrs_0.7.3       
 [33] glue_1.8.1         farver_2.1.2       matrixStats_1.5.0  tools_4.4.3       
 [37] pkgconfig_2.0.3   
+```
 
 -----
+
+```
 04.combine_coloc_abf.R
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -444,7 +426,11 @@ other attached packages:
 loaded via a namespace (and not attached):
 [1] compiler_4.4.3    rprojroot_2.1.1   tools_4.4.3       R.methodsS3_1.8.2
 [5] R.utils_2.13.0    R.oo_1.27.1      
------
+```
+
+---
+
+```
 05.summarize_results.R
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -455,7 +441,11 @@ other attached packages:
 loaded via a namespace (and not attached):
 [1] compiler_4.4.3    rprojroot_2.1.1   tools_4.4.3       R.methodsS3_1.8.2
 [5] R.utils_2.13.0    R.oo_1.27.1      
------
+```
+
+---
+
+```
 06.exemplar_loci.R
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -466,12 +456,5 @@ other attached packages:
 loaded via a namespace (and not attached):
 [1] compiler_4.4.3    rprojroot_2.1.1   tools_4.4.3       R.methodsS3_1.8.2
 [5] R.utils_2.13.0    R.oo_1.27.1      
-Review exemplar_loci.tsv with mentor before module 06.
-
-### Recommended Manuscript Placement
-- [ ] main text / supplement / exploratory only
-primary results (Tier 1 AD colocalization and cs_overlap)
-
-## Recommended manuscript placement
-
-Supplement primary (Tier-1 AD locus-support table); main figure only for strong exemplar loci.
+Review `exemplar_loci.tsv` with mentor before module 06.
+```
