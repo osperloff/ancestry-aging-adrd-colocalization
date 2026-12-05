@@ -277,7 +277,7 @@ Final tier counts by tissue:
 
 ---
 
-###Tier 1:
+### Tier 1:
 
 Final Tier 1 rows by tissue and assigned-tier evidence scope:
 | Tissue | Assigned Tier Scope | N |
@@ -296,7 +296,7 @@ Final unique Tier 1 genes: 484
 
 ---
 
-###Tier 2:
+### Tier 2:
 
 Selected MAGMA gene sets:
 | Gene_set | N |
@@ -327,7 +327,7 @@ Tier 2 evidence-source combinations:
 
 ---
 
-###Tier 3:
+### Tier 3:
 
 Available ASE peak-window values: "early" | "late" | "mid"  
 
@@ -417,7 +417,7 @@ Length ratio (background / Tier 1) summary:
 - Background gene-tissue loci matched to more than one Tier 1 target: 244 (run once; mapping kept in `background_genes.tsv.gz`).
 
 Background loci by their own tier (NA = untiered):
-| tissue | tier | N |
+| Tissue | Tier | N |
 |---|---|---|
 | Caudate | 3 | 110 |
 | Caudate | NA | 2053 |
