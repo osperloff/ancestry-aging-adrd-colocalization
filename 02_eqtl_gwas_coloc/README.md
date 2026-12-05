@@ -113,32 +113,36 @@ sbatch ../_h/step_2.sh   # 02 + 03 summarize
 This module addresses whether specific genes identified as BrainSeq Tier 1 genes (using DE shortlist, top 100 ASE loci by priority rank, ASE dissection targets and ASE/DE shared class of genes) contain shared variants within a cis region (±1Mb region) that are causal based on AD GWAS signal and brain eQTL signal in GTEx v11, separately in three brain regions (DLPFC, caudate and hippocampus), together with credible-set overlap from GTEx fine-mapping (SuSiE).
 
 ### Summary Answer
-coloc.abf analysis identfied four genes supported by PP.H4.abf > 0.80, of which three from the DLPFC also included cs_overlap support (TSPAN14, PP.H4.abf = 0.976; SFI1, PP.H4.abf = 0.885; and PGBD1, PP.H4.abf = 0.855) and one from the Caudate containing strong pp80 support (EARS2, PP.H4.abf = 0.915). These results suggest 97.6% posterior probability that the variant driving AD risk at that locus is the same that changes TSPAN4 expresion in th DLPFC and 91.5% posterior probability that the same is true for the variant affecting EARS2 expression in the Caudate. 
+Colocazliation (`coloc.abf`) analysis isolated four genes supported by PP.H4.abf > 0.80, of which three from the DLPFC also included credible set overlap support (TSPAN14, PP.H4.abf = 0.976; SFI1, PP.H4.abf = 0.885; and PGBD1, PP.H4.abf = 0.855) and one from the Caudate containing strong pp80 support (EARS2, PP.H4.abf = 0.915). These results suggest 97.6% posterior probability that the variant driving AD risk at that locus is the same that changes TSPAN4 expresion in th DLPFC and 91.5% posterior probability that the same is true for the variant affecting EARS2 expression in the Caudate. 
 
 ### Inputs
 - [ ] List all input files with paths
-paths <- "colocalization/common/paths.yaml"
-required_paths <- c("coloc_targets", "background_targets", "gwas_coloc_dir", "eqtl_gwas_abf_dir")
-tier1 <- paths$colocalization$coloc_targets
-background <- paths$colocalization$background_targets
-gwas_file  <- paths$colocalization$gwas_coloc_dir, paste0(primary_trait_id, ".tsv.gz"
-gwas_dir <- paths$colocalization$gwas_coloc_dir, paste0(config$primary_trait, "_by_chr"
+| File | Path | 
+|---|---|
+| paths | `colocalization/common/paths.yaml` |
+| required_paths | `c("coloc_targets", "background_targets", "gwas_coloc_dir", "eqtl_gwas_abf_dir")` |
+| tier1 | `paths$colocalization$coloc_targets` |
+| background | `paths$colocalization$background_targets` |
+| gwas_file | `paths$colocalization$gwas_coloc_dir`, `paste0(primary_trait_id`, `.tsv.gz` |
+| gwas_dir | `paths$colocalization$gwas_coloc_dir`, `paste0(config$primary_trait`, `_by_chr` |
+| config | `colocalization/common/coloc_config.yaml` |
+| gtex_allpairs_dir | `config$gtex_allpairs_dir_eqtl` |
+| susie_map | `colocalization/common/region_tissue_map.yaml` |
+| eqtl_susie_suffix | `susie_map$file_patterns$eqtl_susie`
 
-config <- "colocalization/common/coloc_config.yaml"
-gtex_allpairs_dir <- config$gtex_allpairs_dir_eqtl
-
-susie_map <- "colocalization/common/region_tissue_map.yaml"
-eqtl_susie_suffix <- susie_map$file_patterns$eqtl_susie
-
-Inputs (Written by 02.prep_coloc_abf.R):
- _m/abf/<target_class>/<gene_id_base>__manifest.tsv
- _m/abf/<target_class>/<gene_id_base>__<tissue>__ad_eqtl_shared.tsv.gz
- 00_inputs/_m/gtex_manifest.tsv (GTEx sample size per tissue, n_samples)
+Inputs (Written by `02.prep_coloc_abf.R`):
+`_m/abf/<target_class>/<gene_id_base>__manifest.tsv`
+`_m/abf/<target_class>/<gene_id_base>__<tissue>__ad_eqtl_shared.tsv.gz`
+`00_inputs/_m/gtex_manifest.tsv` (GTEx sample size per tissue, n_samples)
 
 - [ ] Note sample sizes / row counts
-Merged results: /colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_merged.tsv.gz (4796 rows)
-Ranked Tier 1 table written: /colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_tier1_ranked.tsv (723 rows)
-Exemplar loci written: /colocalization/02_eqtl_gwas_coloc/_m/exemplar_loci.tsv (10 genes; top 3 flagged as figure candidates)
+| Results | File path | Rows |
+|---|---|---|
+| Merged results: | `/colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_merged.tsv.gz` | 4796 rows |
+| Ranked Tier 1 table written | `/colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_tier1_ranked.tsv` | 723 rows |
+| Exemplar loci written: | `/colocalization/02_eqtl_gwas_coloc/_m/exemplar_loci.tsv` | 10 genes; top 3 flagged as figure candidates|
+
+--- 
 
 ### Sample Inclusion and Exclusion
 - [ ] Gene tier definitions used
@@ -148,22 +152,24 @@ Exemplar loci written: /colocalization/02_eqtl_gwas_coloc/_m/exemplar_loci.tsv (
 | **2** | Genes in MAGMA sets `DLPFC_PSI_*`, `*_TRANSCRIPT_USAGE_*`, `*_EXON_USAGE_*`; OR genes in WGCNA high-priority modules | MAGMA + WGCNA paths |
 | **3** | ASE proj3win LFSR < 0.05 OR DE PSI proj3win LFSR < 0.05 (exploratory) | mash tables |
 - [ ] Exclusion counts 
-      - missing coords, insufficient variant overlap, NA, 
+- [ ] missing coords, insufficient variant overlap, NA
+
+---
 
 ### Preprocessing
 - [ ] Harmonization steps (build, allele coding, variant ID format)
-      - other_allele: ref
-      - effect_allele: alt
-      - Build GRCh38
-      - variant_ID: chr_pos_ref_alt_b38
+- other_allele: ref
+- effect_allele: alt
+- Build GRCh38
+- variant_ID: chr_pos_ref_alt_b38
 - [ ] cis window definition: 1,000,000 bp
 
 ### Statistical Model
 - [ ] method documented: 
-      - CS overlap/fine-mapping support by default, 
-      - Full coloc abf using allpairs GTEx eQTL inputs
+- CS overlap/fine-mapping support by default, 
+- Full `coloc.abf` using allpairs GTEx eQTL inputs
 - [ ] Primary trait tested:
-      - AD
+- AD
 
 ### Covariates
 - [ ] GWAS metadata documented (effect allele, beta/log(OR), SE, EAF/MAF, N, case fraction)
@@ -171,13 +177,13 @@ Exemplar loci written: /colocalization/02_eqtl_gwas_coloc/_m/exemplar_loci.tsv (
 ### Multiple Testing
 - [ ] Primary family definition
 - [ ] threshold strategy documented (CS/PIP support; PP.H4 thresholds only for valid full-coloc)
-            - PP.H4 > 0.80
+- PP.H4 > 0.80
 
 ### Primary Results
 - [ ] Key numbers (n tested, n supported loci, top loci)
 - Tier 1 AD loci: 723 (of 484 genes)
 - Primary Tier 1 AD results contain 197 tested locus/tissue rows.
-- Full summary table: "colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_summary.tsv"
+- Full summary table: `colocalization/02_eqtl_gwas_coloc/_m/coloc_eqtl_gwas_summary.tsv`
 
 Loci by target class and support_status:
    target_class         support_status                N
