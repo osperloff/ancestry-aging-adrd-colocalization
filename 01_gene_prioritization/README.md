@@ -358,67 +358,74 @@ Tier 3 source combinations:
 
 ### Background 
 Background pool (GTEx-present genes) by tissue and biotype class:
-      tissue        biotype_class       N
-      Caudate       protein_coding      15695
-      Caudate       lncRNA              8330
-      Caudate       pseudogene          1036
-      Caudate       other               402
-      DLPFC         protein_coding      15713
-      DLPFC         lncRNA              8468
-      DLPFC         pseudogene          1018
-      DLPFC         other               390
-      Hippocampus   protein_coding      15704
-      Hippocampus   lncRNA              8127
-      Hippocampus   pseudogene          924
-      Hippocampus   other               389
+| Tissue | Biotype Class | N |
+|---|---|---|
+| Caudate | protein_coding | 15695 |
+| Caudate | lncRNA | 8330 |
+| Caudate | pseudogene | 1036 |
+| Caudate | other | 402 |
+| DLPFC | protein_coding | 15713 |
+| DLPFC | lncRNA | 8468 |
+| DLPFC | pseudogene | 1018 |
+| DLPFC | other | 390 |
+| Hippocampus | protein_coding | 15704 |
+| Hippocampus | lncRNA | 8127 |
+| Hippocampus | pseudogene | 924 |
+| Hippocampus | other | 389 |
 
 - Tier 1 gene-tissue targets: 723
 
 Tier 1 targets present in GTEx, by tissue:
-      tissue      n_targets     n_gtex_tested   frac_gtex_tested
-      Caudate     375           346             0.923
-      DLPFC       159           133             0.836
-      Hippocampus 189           154             0.815
+
+| tissue | N_targets | N_gtex_tested | frac_gtex_tested |
+|---|---|---|---| 
+| Caudate | 375 | 346 | 0.923 |
+| DLPFC | 159 | 133 | 0.836 |
+| Hippocampus | 189 | 154 | 0.815 |
 
 Tier 1 match outcome by tissue:
-    tissue            match_status                N
-    Caudate           insufficient_candidates     9
-    Caudate           matched                     316
-    Caudate           matched_relaxed_window      21
-    Caudate           not_in_gtex_tissue          29
-    DLPFC             insufficient_candidates     2
-    DLPFC             matched                     120
-    DLPFC             matched_relaxed_window      11
-    DLPFC             not_in_gtex_tissue          26
-    Hippocampus       insufficient_candidates     2
-    Hippocampus       matched                     142
-    Hippocampus       matched_relaxed_window      10
-    Hippocampus       not_in_gtex_tissue          35
+| Tissue | Match Status | N |
+|---|---|---|   
+| Caudate | insufficient_candidates | 9 |
+| Caudate | matched | 316 |
+| Caudate | matched_relaxed_window | 21 |
+| Caudate | not_in_gtex_tissue | 29 |
+| DLPFC | insufficient_candidates | 2 |
+| DLPFC | matched | 120 |
+| DLPFC | matched_relaxed_window | 11 |
+| DLPFC | not_in_gtex_tissue | 26 |
+| Hippocampus | insufficient_candidates | 2 |
+| Hippocampus | matched | 142 |
+| Hippocampus | matched_relaxed_window | 10 |
+| Hippocampus | not_in_gtex_tissue | 35 |
 
 Balance check, matched Tier 1 vs background (frac_gtex_egene is NaN if GTEx table has no qval column.)
-  set           tissue        n_rows    frac_protein_coding   frac_gtex_egene     median_length   frac_ref_bias_flagged
-  background    Caudate       2359      0.8100890             0.5875371           6055.0            0.30394235
-  tier1         Caudate       337       0.8100890             0.5875371           6328.0            0.02670623
-  background    DLPFC         917       0.7557252             0.5648855           5738.0            0.29770992
-  tier1         DLPFC         131       0.7557252             0.5648855           5890.0            0.05343511
-  background    Hippocampus   1064      0.7434211             0.5065789           5871.5            0.31296992
-  tier1         Hippocampus   152       0.7434211             0.5065789           6208.0            0.06578947
+| Set | Tissue | N_rows | Fraction protein_coding | Fraction gtex_egene | Median Length | Fraction ref_bias_flagged |
+|---|---|---|---|---|---|---|
+| background | Caudate | 2359 | 0.8100890 | 0.5875371 | 6055.0 | 0.30394235 |
+| tier1 | Caudate | 337 | 0.8100890 | 0.5875371 | 6328.0 | 0.02670623 |
+| background | DLPFC | 917 | 0.7557252 | 0.5648855 | 5738.0 | 0.29770992 |
+| tier1 | DLPFC | 131 | 0.7557252 | 0.5648855 | 5890.0 | 0.05343511 |
+| background | Hippocampus | 1064 | 0.7434211 | 0.5065789 | 5871.5 | 0.31296992 |
+| tier1 | Hippocampus | 152 | 0.7434211 | 0.5065789 | 6208.0 | 0.06578947 |
 
 Length ratio (background / Tier 1) summary:
-   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
- 0.5021  0.8689  0.9611  0.9683  1.0702  1.4799 
+| Min. | 1st Qu. | Median | Mean | 3rd Qu. | Max. |
+|---|---|---|---|---|---|
+| 0.5021 | 0.8689 | 0.9611 | 0.9683 | 1.0702 | 1.4799 |
 
 - Background gene-tissue loci matched to more than one Tier 1 target: 244 (run once; mapping kept in `background_genes.tsv.gz`).
 
 Background loci by their own tier (NA = untiered):
-      tissue        tier      N
-      Caudate       3         110
-      Caudate       NA        2053
-      DLPFC         2         1
-      DLPFC         3         56
-      DLPFC         NA        835
-      Hippocampus   3         55
-      Hippocampus   NA        963
+| tissue | tier | N |
+|---|---|---|
+| Caudate | 3 | 110 |
+| Caudate | NA | 2053 |
+| DLPFC | 2 | 1 |
+| DLPFC | 3 | 56 |
+| DLPFC | NA | 835 |
+| Hippocampus | 3 | 55 |
+| Hippocampus | NA | 963 |
 
 Summary:
 - Tier 1 gene-tissue targets: 723
@@ -429,13 +436,14 @@ Summary:
 - Background gene x tissue rows: 4073 before dedupe, 4073 after.
 
 Coloc run list by target class and tissue:
-    target_class      tissue        n_loci          n_in_enrichment
-    tier1             Caudate       375             337
-    tier1             DLPFC         159             131
-    tier1             Hippocampus   189             152
-    background        Caudate       2163            2163
-    background        DLPFC         892             892
-    background        Hippocampus   1018            1018
+| Target Class | Tissue | N_loci | N_in_enrichment |
+|---|---|---|---|
+| tier1 | Caudate | 375 | 337 |
+| tier1 | DLPFC | 159 | 131 |
+| tier1 | Hippocampus | 189 | 152 |
+| background | Caudate | 2163 | 2163 |
+| background | DLPFC | 892 | 892 |
+| background | Hippocampus | 1018 | 1018 |
 
 - [ ] Table links under `_m/`
       
@@ -458,12 +466,13 @@ Wrote 3550 unique background genes: `/colocalization/01_gene_prioritization/_m/b
 
 28 flagged gene-tissue rows (23 genes) have no ASE-derived source and are removed only under 'gene_wide'.
 Tier migration of flagged rows under 'ase_evidence_only' (NA = dropped):
- tier_before      tier_ase_evidence_only      N
-  1                     1                     26
-  1                     NA                    462
-  2                     2                     3
-  3                     3                     6
-  3                     NA                    3576
+| Tier Before | Tier_ase_evidence_only | N |
+|---|---|---|
+| 1 | 1 | 26 |
+| 1 | NA | 462 |
+| 2 | 2 | 3 |
+| 3 | 3 | 6 |
+| 3 | NA | 3576 |
 
 Tier sizes under each reference-bias mode (before annotation filtering):
   mode                tier      gene_tissue_rows    unique_genes
