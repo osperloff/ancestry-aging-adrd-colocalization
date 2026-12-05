@@ -475,18 +475,19 @@ Tier migration of flagged rows under 'ase_evidence_only' (NA = dropped):
 | 3 | NA | 3576 |
 
 Tier sizes under each reference-bias mode (before annotation filtering):
-  mode                tier      gene_tissue_rows    unique_genes
-  ase_evidence_only     1               723             484
-  ase_evidence_only     2               11              11
-  ase_evidence_only     3               3218            1912
-  before_exclusion      1               1185            894
-  before_exclusion      2               11              11
-  before_exclusion      3               6794            4099
-  gene_wide             1               697             463
-  gene_wide             2               8               8
-  gene_wide             3               3212            1906
+| mode | tier | gene_tissue_rows | unique_genes |
+|---|---|---|---|
+| ase_evidence_only | 1 | 723 | 484 |
+| ase_evidence_only | 2 | 11 | 11 |
+| ase_evidence_only | 3 | 3218 | 1912 |
+| before_exclusion | 1 | 1185 | 894 |
+| before_exclusion | 2 | 11 | 11 |
+| before_exclusion | 3 | 6794 | 4099 |
+| gene_wide | 1 | 697 | 463 |
+| gene_wide | 2 | 8 | 8 |
+| gene_wide | 3 | 3212 | 1906 |
 
-Tier 3 LFSR threshold: 0.05
+- Tier 3 LFSR threshold: 0.05
 
 ---
 
